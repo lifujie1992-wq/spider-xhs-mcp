@@ -83,14 +83,19 @@ server.registerTool(
   'note_url',
   {
     title: 'Build Xiaohongshu Note URL',
-    description: 'Build a canonical Xiaohongshu note URL from a note_id.',
+    description: 'Build a canonical Xiaohongshu note URL from a note_id. The xsec_token parameter is required for the URL to be accessible.',
     inputSchema: {
       note_id: z.string().min(1),
+      xsec_token: z.string().min(1).optional().describe('Required xsec_token from search_xhs result'),
     },
   },
-  async ({ note_id }) => {
+  async ({ note_id, xsec_token }) => {
     const clean = note_id.trim().replace(/^https?:\/\/www\.xiaohongshu\.com\/explore\//, '').split('?')[0];
-    const result = { note_id: clean, url: `https://www.xiaohongshu.com/explore/${clean}` };
+    let url = `https://www.xiaohongshu.com/explore/${clean}`;
+    if (xsec_token) {
+      url += `?xsec_token=${xsec_token}&xsec_source=pc_search`;
+    }
+    const result = { note_id: clean, url, xsec_token: xsec_token || '' };
     return toolResult(result);
   }
 );
