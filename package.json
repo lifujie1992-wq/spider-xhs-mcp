@@ -1,0 +1,14 @@
+{
+  "name": "spider-xhs-mcp",
+  "version": "0.1.0",
+    "type": "module",
+  "scripts": {
+    "mcp": "node ./mcp-server.mjs",
+    "check": "node --check ./mcp-server.mjs && python3 -m py_compile ./xhs_tools.py",
+    "search": "python3 ./xhs_tools.py search --keyword AI资讯 --limit 5 --scrolls 2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
+  }
+}
