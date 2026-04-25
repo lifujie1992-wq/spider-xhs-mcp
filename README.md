@@ -65,6 +65,23 @@ Use an absolute path for your machine:
 }
 ```
 
+
+## One-shot installer skill
+
+If you want to share this with someone who has an agent that supports skills, send them this folder:
+
+```text
+skill/spider-xhs-mcp-installer
+```
+
+They can drop that installer skill into their agent, then ask:
+
+```text
+Install spider-xhs-mcp for me.
+```
+
+The installer skill tells the agent to clone this repo, install dependencies, create `.env`, configure MCP, install the companion skill, and run a smoke test. It still requires the user to provide their own Xiaohongshu cookies locally.
+
 ## Optional OpenClaw skill
 
 Copy the bundled skill into your OpenClaw workspace skills directory:
